@@ -7,9 +7,9 @@ public class Main {
         Scanner input = new Scanner(System.in);
         StudentManager manager = new StudentManager();
 
-        int choice;
+        boolean running = true;
 
-        do {
+        while (running) {
             System.out.println("\n===== MENU =====");
             System.out.println("1. Add Student");
             System.out.println("2. Search Student");
@@ -19,7 +19,7 @@ public class Main {
             System.out.println("6. Exit");
 
             System.out.print("Choice: ");
-            choice = input.nextInt();
+            int choice = input.nextInt();
 
             switch (choice) {
 
@@ -37,16 +37,14 @@ public class Main {
                     System.out.print("GPA: ");
                     double gpa = input.nextDouble();
 
-                    manager.addStudent(
-                            new Student(id, name, dep, gpa));
+                    manager.addStudent(new Student(id, name, dep, gpa));
                     break;
 
                 case 2:
                     System.out.print("Enter ID: ");
                     int searchId = input.nextInt();
 
-                    Student found =
-                            manager.searchStudent(searchId);
+                    Student found = manager.searchStudent(searchId);
 
                     if (found != null)
                         System.out.println(found);
@@ -68,11 +66,7 @@ public class Main {
                     System.out.print("New GPA: ");
                     double newGpa = input.nextDouble();
 
-                    manager.updateStudent(
-                            updateId,
-                            newName,
-                            newDep,
-                            newGpa);
+                    manager.updateStudent(updateId, newName, newDep, newGpa);
                     break;
 
                 case 4:
@@ -88,13 +82,25 @@ public class Main {
 
                 case 6:
                     System.out.println("Goodbye!");
+                    running = false;
                     break;
 
                 default:
                     System.out.println("Invalid choice.");
             }
 
-        } while (choice != 6);
+            
+            if (running) {
+                System.out.print("\nDo you want to continue? (yes/no): ");
+                input.nextLine(); // flush the buffer
+                String answer = input.nextLine().trim().toLowerCase();
+
+                if (answer.equals("no")) {
+                    System.out.println("Goodbye!");
+                    running = false;
+                }
+            }
+        }
 
         input.close();
     }
