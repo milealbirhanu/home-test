@@ -92,7 +92,7 @@ public class Main {
             
             if (running) {
                 System.out.print("\nDo you want to continue? (yes/no): ");
-                input.nextLine(); // flush the buffer
+                input.nextLine(); 
                 String answer = input.nextLine().trim().toLowerCase();
 
                 if (answer.equals("no")) {
